@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, Phone, Clock } from 'lucide-react';
+import { bookingLinkProps } from '../config/booking';
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,12 +49,12 @@ function Navbar() {
             </div>
           </div>
 
-          <button 
-            onClick={() => scrollToSection('#contact')}
+          <a
+            {...bookingLinkProps}
             className="hidden md:block bg-white text-teal-700 px-4 py-1 rounded-full text-sm font-semibold hover:bg-teal-50 transition"
           >
             Book Appointment
-          </button>
+          </a>
         </div>
       </div>
 
@@ -145,12 +146,13 @@ function Navbar() {
               </a>
             ))}
 
-            <button 
-              onClick={() => scrollToSection('#contact')}
-              className="w-full bg-teal-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-teal-700 transition transform hover:scale-[1.02]"
+            <a
+              {...bookingLinkProps}
+              onClick={() => setIsOpen(false)}
+              className="block w-full text-center bg-teal-600 text-white px-4 py-2 rounded-full font-semibold hover:bg-teal-700 transition transform hover:scale-[1.02]"
             >
               Book Appointment
-            </button>
+            </a>
           </div>
         </div>
       </nav>

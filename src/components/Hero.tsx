@@ -8,6 +8,7 @@ import {
   Phone,
 } from "lucide-react";
 import Img from "./Img";
+import { BOOKING_URL, bookingLinkProps } from "../config/booking";
 
 /* ------------------------------------------------------------------ */
 /* Slides Data */
@@ -102,13 +103,6 @@ export default function Hero() {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
 
   const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
   const prevSlide = () => setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
@@ -218,13 +212,13 @@ export default function Hero() {
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <button
-                onClick={() => scrollToSection("contact")}
+              <a
+                {...bookingLinkProps}
                 className="bg-teal-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-teal-700 transition shadow-lg shadow-teal-200 flex items-center gap-2"
               >
                 <Calendar size={18} />
                 Book Appointment
-              </button>
+              </a>
 
               <a
                 href="tel:+918073718255"
@@ -244,8 +238,9 @@ export default function Hero() {
             title="Quick Scheduling"
             desc="Book appointments online in seconds"
             color="teal"
-            linkType="scroll"
-            linkTarget="contact"
+            linkType="external"
+            linkTarget={BOOKING_URL}
+            linkLabel="Book Now →"
           />
 
           <Feature
@@ -254,7 +249,8 @@ export default function Hero() {
             desc="AECS Layout, Singasandra"
             color="blue"
             linkType="external"
-            linkTarget="https://maps.app.goo.gl/JQVNpEqLtJK8yTu29" 
+            linkTarget="https://maps.app.goo.gl/JQVNpEqLtJK8yTu29"
+            linkLabel="View on Map →"
           />
 
           <Feature
@@ -281,6 +277,7 @@ interface FeatureProps {
   color: "teal" | "blue" | "green";
   linkType: "scroll" | "external";
   linkTarget: string;
+  linkLabel?: string;
 }
 
 function Feature({
@@ -290,6 +287,7 @@ function Feature({
   color,
   linkType,
   linkTarget,
+  linkLabel = "Learn More →",
 }: FeatureProps) {
   const colors: Record<string, string> = {
     teal: "bg-teal-100 text-teal-600 group-hover:bg-teal-600 group-hover:text-white",
@@ -317,7 +315,7 @@ function Feature({
         <div>
           <h3 className="font-bold text-lg text-gray-900 mb-1 group-hover:text-teal-700 transition">{title}</h3>
           <p className="text-gray-600 text-sm">{desc}</p>
-          <span className="inline-block mt-2 text-xs font-semibold text-teal-600">View on Map →</span>
+          <span className="inline-block mt-2 text-xs font-semibold text-teal-600">{linkLabel}</span>
         </div>
       </a>
     );
@@ -334,7 +332,7 @@ function Feature({
       <div>
         <h3 className="font-bold text-lg text-gray-900 mb-1 group-hover:text-teal-700 transition">{title}</h3>
         <p className="text-gray-600 text-sm">{desc}</p>
-        <span className="inline-block mt-2 text-xs font-semibold text-teal-600">Learn More →</span>
+        <span className="inline-block mt-2 text-xs font-semibold text-teal-600">{linkLabel}</span>
       </div>
     </button>
   );

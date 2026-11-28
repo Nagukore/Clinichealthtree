@@ -6,6 +6,7 @@ import {
   Calendar,
   ChevronDown,
 } from "lucide-react";
+import { bookingLinkProps } from "../config/booking";
 
 /* ------------------------------------------------------------------ */
 /* Types */
@@ -152,13 +153,13 @@ export default function LandingCarousel() {
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start">
-                  <button
-                    onClick={() => scrollToSection("contact")}
+                  <a
+                    {...bookingLinkProps}
                     className="bg-teal-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full font-semibold hover:bg-teal-700 transition flex items-center justify-center gap-2"
                   >
                     <Calendar size={18} />
                     Book Appointment
-                  </button>
+                  </a>
 
                   <a
                     href="tel:+918073718255"

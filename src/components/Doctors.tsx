@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import {
   Award,
   Clock,
-  Phone,
+  CalendarCheck,
   X,
   ChevronRight,
   GraduationCap,
@@ -26,6 +26,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import Img from "./Img";
+import { bookingLinkProps } from "../config/booking";
 
 /* ================= TYPES ================= */
 
@@ -722,10 +723,10 @@ function DoctorDialog({ doc, onClose }: { doc: Doctor; onClose: () => void }) {
           </dl>
 
           <a
-            href="tel:+918041663537"
+            {...bookingLinkProps}
             className="mt-auto hidden items-center justify-center gap-2 rounded-xl bg-teal-600 py-3 text-[12px] font-semibold text-white shadow-sm transition hover:bg-teal-700 md:flex"
           >
-            <Phone size={15} /> Book consultation
+            <CalendarCheck size={15} /> Book consultation
           </a>
         </aside>
 
@@ -819,10 +820,10 @@ function DoctorDialog({ doc, onClose }: { doc: Doctor; onClose: () => void }) {
             </div>
 
             <a
-              href="tel:+918041663537"
+              {...bookingLinkProps}
               className="flex items-center justify-center gap-2.5 rounded-xl bg-teal-600 py-4 text-[13px] font-semibold text-white shadow-sm transition hover:bg-teal-700 md:hidden"
             >
-              <Phone size={16} /> Book consultation
+              <CalendarCheck size={16} /> Book consultation
             </a>
           </div>
         </div>
